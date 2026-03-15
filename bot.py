@@ -8,5 +8,13 @@ bot = telebot.TeleBot(TOKEN)
 def start(msg):
     bot.reply_to(msg, "✅ Бот работает на GitHub!")
 
-print("Бот запущен...")
-bot.infinity_polling()
+@bot.message_handler(func=lambda m: True)
+def echo(msg):
+    bot.reply_to(msg, f"Ты написал: {msg.text}")
+
+print("✅ Бот запущен!")
+while True:
+    try:
+        bot.infinity_polling(timeout=60)
+    except:
+        time.sleep(5)
